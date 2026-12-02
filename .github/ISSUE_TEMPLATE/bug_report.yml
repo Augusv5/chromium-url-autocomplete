@@ -1,0 +1,91 @@
+name: Something isn't working
+description: Suggestions don't show up, the wrong site opens, install fails, ...
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! The setup check below answers most questions in one go,
+        so please don't skip it.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you type, what did you expect, and what happened instead?
+      placeholder: |
+        I typed "you" in KRunner and expected youtube.com, but nothing showed up.
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of the setup check
+      description: |
+        Run this in a terminal and paste everything it prints:
+        `~/.local/share/chrome-url-autocomplete/chrome_url_autocomplete.py --doctor`
+        If installing failed, paste the installer's output instead.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and version
+      placeholder: e.g. Fedora 43 KDE, Kubuntu 24.04, Arch, TUXEDO OS 4
+    validations:
+      required: true
+
+  - type: input
+    id: plasma
+    attributes:
+      label: Plasma version
+      description: "Run `plasmashell --version`"
+      placeholder: e.g. plasmashell 6.7.4
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Google Chrome
+        - Chromium
+        - Brave
+        - Vivaldi
+        - Microsoft Edge
+        - Opera
+        - Other (say which below)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: packaging
+    attributes:
+      label: How is the browser installed?
+      options:
+        - From the distro / the vendor's .deb or .rpm
+        - Flatpak
+        - Snap
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: installed-from
+    attributes:
+      label: How did you install the plugin?
+      options:
+        - KDE Store ("Get New Plugins" in System Settings)
+        - Downloaded and ran ./install.sh
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, your settings file (~/.config/chrome-url-autocomplete.conf) if you changed it, ...

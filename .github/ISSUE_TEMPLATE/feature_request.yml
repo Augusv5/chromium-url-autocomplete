@@ -1,0 +1,17 @@
+name: Idea or wish
+description: Suggest a new feature or a change to how it works
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe what you'd like it to do, and why it would help you.
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Which browser do you use?
+      placeholder: e.g. Brave (Flatpak)

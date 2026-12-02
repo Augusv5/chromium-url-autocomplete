@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install D-Bus
+        run: sudo apt-get update && sudo apt-get install -y dbus
+      - name: Static checks
+        run: |
+          python -m pip install pyflakes
+          python -m pyflakes chrome_url_autocomplete.py dbuslite.py tests/smoke_test.py
+          sh -n install.sh && sh -n uninstall.sh && sh -n tests/run.sh
+      - name: End-to-end test
+        run: sh tests/run.sh python

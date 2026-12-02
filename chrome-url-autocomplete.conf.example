@@ -1,0 +1,37 @@
+# Settings for Chrome URL Autocomplete (KRunner plugin).
+# Changes are picked up the next time you open KRunner.
+
+[General]
+# Which browser's history to use:
+#   auto (your default browser if it's Chromium-based, otherwise the one you used last),
+#   chrome, chrome-beta, chrome-dev, chromium, ungoogled-chromium, brave, vivaldi, edge, opera
+browser = auto
+
+# Only use one browser profile, by folder name (e.g. Default, "Profile 1"). Empty = all profiles.
+profile =
+
+# How many address suggestions to show.
+results = 5
+
+# Grey inline completion ("you" + "tube.com" in the search box). This works by keeping
+# your most used sites in KRunner's own search history. true or false.
+inline_completion = true
+
+# How many of your top sites to offer for inline completion.
+inline_sites = 150
+
+# Show each site's own icon (favicon) instead of the browser icon. true or false.
+favicons = true
+
+# Add a "search the web" line below the suggestions. Empty = off. Example:
+#   search_url = https://www.google.com/search?q={}
+search_url =
+
+# Unusual setup? Point to the browser's config folder (the one with "Local State" in it)
+# and the command that opens it. Leave empty to detect automatically.
+browser_dir =
+browser_command =
+
+# Quit the background process after this many idle minutes (0 = keep it running).
+# KRunner starts it again automatically when you search.
+idle_exit_minutes = 0

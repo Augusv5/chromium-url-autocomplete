@@ -17,13 +17,25 @@ picked earlier after typing the same letters.
 
 - **Address completion** in KRunner (Alt+Space), with site icons
 - **Grey inline completion** in the search box, like the address bar (Plasma 6)
-- Works with **Google Chrome, Chromium, Brave, Vivaldi, Microsoft Edge and Opera**,
-  installed from your distro, as **Flatpak** or as **Snap**
+- Reads the history of **Chromium-based browsers** (see *Browsers* below for what's tested)
 - Uses your **default browser** automatically, or the one you pick
 - **Several browser profiles** are supported, and each page opens in the profile it came from
 - Extra actions on every result: open in a **private window**, **copy the address**
 - **No dependencies** apart from Python 3.8 or newer, so it works on any distro
 - Reads local files only and never connects to the internet
+
+## Browsers
+
+| Browser | Status |
+|---|---|
+| Chromium (distro package) | Tested, with a real Chromium build while it was running |
+| Google Chrome (distro package / vendor .deb or .rpm) | Tested on a real Plasma 6.7 desktop |
+| Chromium as Flatpak or Snap | Finds the history files in those locations; opening pages not tested yet |
+| Brave, Vivaldi, Microsoft Edge, Opera | **Not tested yet.** They use the same history format, so they should work |
+| Google Chrome as Flatpak | **Not tested yet** |
+
+Using one of the untested ones? Please [open an issue](https://github.com/Augusv5/chromium-url-autocomplete/issues)
+and say whether it works. That's how this table gets filled in.
 
 ## Requirements
 
@@ -35,14 +47,14 @@ picked earlier after typing the same letters.
 ## Installing
 
 **From the KDE Store:** open *System Settings → Search → Plasma Search*, click
-*Get New Plugins…*, search for "Chrome URL Autocomplete" and click *Install*. A
+*Get New Plugins…*, search for "Chromium URL Autocomplete" and click *Install*. A
 terminal window opens and asks a couple of short questions.
 
 **By hand:** download and unpack the archive, then run the installer in a terminal:
 
 ```sh
-tar xf chrome-url-autocomplete-*.tar.gz
-cd chrome-url-autocomplete
+tar xf chromium-url-autocomplete-*.tar.gz
+cd chromium-url-autocomplete
 ./install.sh
 ```
 
@@ -123,7 +135,7 @@ Run the setup check. It shows what was found and what isn't working:
 
 Common problems:
 
-- **No suggestions appear.** Check that *Chrome URL Autocomplete* is ticked in
+- **No suggestions appear.** Check that *Chromium URL Autocomplete* is ticked in
   *System Settings → Search → Plasma Search*. If you just installed it, log out
   and back in once.
 - **The wrong browser is used.** Set `browser =` in the settings file.
@@ -137,7 +149,7 @@ To see what a word completes to without KRunner, run `chrome_url_autocomplete.py
 ## Reporting problems and ideas
 
 Please open an issue at
-**https://github.com/Augusv5/chrome-url-autocomplete/issues**.
+**https://github.com/Augusv5/chromium-url-autocomplete/issues**.
 The bug report form asks for the output of `--doctor`, which shows what the
 plugin found on your system. With that, most problems can be fixed without
 lots of back and forth.
@@ -174,3 +186,7 @@ GPL-3.0-or-later. See `LICENSE`.
 
 Google Chrome is a trademark of Google LLC. This project isn't affiliated with
 or endorsed by Google, or by any other browser vendor.
+
+The internal file and folder names (`chrome_url_autocomplete.py`,
+`~/.local/share/chrome-url-autocomplete`, ...) are from before the project was
+renamed. They stay as they are so existing installs keep working.

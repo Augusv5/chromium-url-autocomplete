@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 shadid
-# Installs Chrome URL Autocomplete for KRunner for the current user (no root needed).
+# Installs Chromium URL Autocomplete for KRunner for the current user (no root needed).
 # Works on any Linux distro with KDE Plasma and Python 3.8+.
 #
 #   ./install.sh              install, asking where suggestions should appear

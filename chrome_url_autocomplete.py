@@ -2,13 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 shadid
 """
-Chrome URL Autocomplete for KRunner.
+Chromium URL Autocomplete for KRunner.
 
 Type the start of a web address in KRunner and get it completed the way the
-Chrome address bar does it: "you" -> youtube.com, ranked by how often you
-typed and visited a site, how recently, and what you picked before. Works
-with Google Chrome, Chromium, Brave, Vivaldi, Microsoft Edge and Opera,
-installed natively, as Flatpak or as Snap. Needs only Python 3.8+.
+browser's address bar does it: "you" -> youtube.com, ranked by how often you
+typed and visited a site, how recently, and what you picked before. Reads the
+history of Chromium-based browsers. Tested with Google Chrome and Chromium;
+Brave, Vivaldi, Microsoft Edge and Opera use the same format but are untested.
+Needs only Python 3.8+.
 
 Run with --help for the command-line options.
 """
@@ -34,8 +35,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dbuslite  # noqa: E402  (bundled, standard library only)
 from dbuslite import Variant  # noqa: E402
 
-VERSION = "2.0.0"
-HOMEPAGE = "https://github.com/Augusv5/chrome-url-autocomplete"
+VERSION = "2.0.1"
+HOMEPAGE = "https://github.com/Augusv5/chromium-url-autocomplete"
 ISSUES_URL = HOMEPAGE + "/issues"
 PLUGIN_ID = "chromeurlautocomplete"
 BUS_NAME = "org.kde.chromeurlautocomplete"
@@ -79,7 +80,7 @@ def log(*args):
 
 # ============================================================== settings
 DEFAULT_CONFIG = """\
-# Settings for Chrome URL Autocomplete (KRunner plugin).
+# Settings for Chromium URL Autocomplete (KRunner plugin).
 # Changes are picked up the next time you open KRunner.
 
 [General]
@@ -1181,8 +1182,8 @@ DEFAULT_FAVORITES = ["krunner_sessions", "krunner_powerdevil", "krunner_services
 
 PLUGIN_DESKTOP = """\
 [Desktop Entry]
-Name=Chrome URL Autocomplete
-Comment=Completes web addresses from your Chrome history, like the address bar
+Name=Chromium URL Autocomplete
+Comment=Completes web addresses from your Chromium or Chrome history, like the address bar
 Icon=internet-web-browser
 Type=Service
 X-KDE-ServiceTypes=Plasma/Runner
@@ -1360,7 +1361,7 @@ def cmd_install(args):
     hide_bh = True if "--hide-browser-history" in args else False if "--keep-browser-history" in args else None
     bus = _bus()
 
-    print("Chrome URL Autocomplete %s for KRunner" % VERSION)
+    print("Chromium URL Autocomplete %s for KRunner" % VERSION)
     migrated_placement = _migrate_v1(bus)
     if placement is None and migrated_placement:
         placement = migrated_placement
@@ -1498,7 +1499,7 @@ def _self_test(bus, engine):
 
 def cmd_uninstall(args):
     bus = _bus()
-    print("Removing Chrome URL Autocomplete")
+    print("Removing Chromium URL Autocomplete")
     _stop_service(bus, BUS_NAME)
     _stop_service(bus, OLD_BUS_NAME)
     if _previous_inline_sites():
@@ -1536,7 +1537,7 @@ def cmd_doctor():
     def line(ok, text):
         print(" %s %s" % (ok_mark if ok else bad_mark, text))
 
-    print("Chrome URL Autocomplete %s — setup check" % VERSION)
+    print("Chromium URL Autocomplete %s — setup check" % VERSION)
     line(sys.version_info >= (3, 8), "Python %s at %s" % (sys.version.split()[0], sys.executable))
     line(os.path.exists(PLUGIN_FILE), "KRunner plugin file " + PLUGIN_FILE.replace(HOME, "~"))
     line(os.path.exists(SERVICE_FILE), "D-Bus service file " + SERVICE_FILE.replace(HOME, "~"))
@@ -1648,5 +1649,5 @@ Usage: chrome_url_autocomplete.py [command]
 
 if __name__ == "__main__":
     if sys.version_info < (3, 8):
-        sys.exit("Chrome URL Autocomplete needs Python 3.8 or newer.")
+        sys.exit("Chromium URL Autocomplete needs Python 3.8 or newer.")
     sys.exit(main(sys.argv))

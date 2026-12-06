@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 shadid
-# Removes Chrome URL Autocomplete and undoes the KRunner changes it made.
+# Removes Chromium URL Autocomplete and undoes the KRunner changes it made.
 #   ./uninstall.sh                 remove everything, including the settings file
 #   ./uninstall.sh --keep-settings keep ~/.config/chrome-url-autocomplete.conf
 cd "$(dirname "$0")"

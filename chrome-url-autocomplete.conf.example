@@ -1,4 +1,4 @@
-# Settings for Chrome URL Autocomplete (KRunner plugin).
+# Settings for Chromium URL Autocomplete (KRunner plugin).
 # Changes are picked up the next time you open KRunner.
 
 [General]

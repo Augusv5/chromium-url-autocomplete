@@ -1,4 +1,4 @@
-# Chrome URL Autocomplete for KRunner
+# Chromium URL Autocomplete for KRunner
 
 Type the start of a web address in KRunner and it gets completed the way your
 browser's address bar does it:
